@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MANUAL-ATUALIZACOES-SOLUSTEC.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%F0%9F%93%A6-manual-de-atualiza%C3%A7%C3%B5es---nextcloud-solustec">📦 Manual de Atualizações - Nextcloud Solustec</h1>
+<h2 id="%C3%ADndice">Índice</h2>
+<ol>
+<li><a href="#vis%C3%A3o-geral">Visão Geral</a></li>
+<li><a href="#como-funciona">Como Funciona</a></li>
+<li><a href="#m%C3%A9todos-de-distribui%C3%A7%C3%A3o">Métodos de Distribuição</a></li>
+<li><a href="#hospedagem-no-servidor">Hospedagem no Servidor</a></li>
+<li><a href="#publicando-nova-atualiza%C3%A7%C3%A3o">Publicando Nova Atualização</a></li>
+<li><a href="#sistema-de-auto-update-opcional">Sistema de Auto-Update (Opcional)</a></li>
+<li><a href="#perguntas-frequentes">Perguntas Frequentes</a></li>
+</ol>
+<hr>
+<h2 id="vis%C3%A3o-geral">Visão Geral</h2>
+<p>O Nextcloud Desktop customizado da Solustec foi configurado para buscar atualizações no servidor:</p>
+<pre class="hljs"><code><div>https://solustec.info/instalador
+</div></code></pre>
+<p>Este manual explica como disponibilizar novas versões para os usuários finais.</p>
+<hr>
+<h2 id="como-funciona">Como Funciona</h2>
+<h3 id="configura%C3%A7%C3%A3o-atual">Configuração Atual</h3>
+<p>O cliente Nextcloud está configurado com:</p>
+<ul>
+<li><strong>Nome da Aplicação</strong>: &quot;Nextcloud - Solustec&quot;</li>
+<li><strong>Vendor</strong>: Solustec</li>
+<li><strong>URL de Atualizações</strong>: <code>https://solustec.info/instalador</code></li>
+</ul>
+<h3 id="o-que-isso-significa">O que isso significa?</h3>
+<p>Quando configurado corretamente, o cliente:</p>
+<ol>
+<li>Verifica periodicamente se há novas versões disponíveis</li>
+<li>Notifica o usuário quando detecta atualização</li>
+<li>Permite download e instalação da nova versão</li>
+</ol>
+<hr>
+<h2 id="m%C3%A9todos-de-distribui%C3%A7%C3%A3o">Métodos de Distribuição</h2>
+<p>Existem <strong>2 métodos</strong> para disponibilizar atualizações. Escolha o que melhor se adequa às suas necessidades:</p>
+<h3 id="%F0%9F%93%8C-m%C3%A9todo-1-download-manual-recomendado---mais-simples">📌 Método 1: Download Manual (RECOMENDADO - Mais Simples)</h3>
+<p><strong>Como funciona:</strong></p>
+<ul>
+<li>Você hospeda o instalador no servidor</li>
+<li>Envia link de download para os usuários</li>
+<li>Usuários baixam e instalam manualmente</li>
+</ul>
+<p><strong>Vantagens:</strong></p>
+<ul>
+<li>✅ Implementação imediata</li>
+<li>✅ Sem necessidade de configuração adicional</li>
+<li>✅ Controle total sobre quando atualizar</li>
+<li>✅ Não requer conhecimento técnico avançado</li>
+</ul>
+<p><strong>Ideal para:</strong></p>
+<ul>
+<li>Empresas com poucos usuários</li>
+<li>Ambientes onde atualizações são controladas</li>
+<li>Começar rapidamente</li>
+</ul>
+<hr>
+<h3 id="%F0%9F%94%84-m%C3%A9todo-2-auto-update-autom%C3%A1tico-avan%C3%A7ado">🔄 Método 2: Auto-Update Automático (AVANÇADO)</h3>
+<p><strong>Como funciona:</strong></p>
+<ul>
+<li>Cliente verifica automaticamente por atualizações</li>
+<li>Exibe notificação quando nova versão disponível</li>
+<li>Usuário clica e atualiza</li>
+</ul>
+<p><strong>Vantagens:</strong></p>
+<ul>
+<li>✅ Usuários são notificados automaticamente</li>
+<li>✅ Processo mais profissional</li>
+<li>✅ Reduz necessidade de comunicação manual</li>
+</ul>
+<p><strong>Requer:</strong></p>
+<ul>
+<li>❗ Arquivo de metadados (JSON/XML)</li>
+<li>❗ Configuração adicional no servidor</li>
+<li>❗ Conhecimento técnico moderado</li>
+</ul>
+<p><strong>Ideal para:</strong></p>
+<ul>
+<li>Empresas com muitos usuários</li>
+<li>Quando quer automatizar distribuição</li>
+<li>Ambiente mais profissional</li>
+</ul>
+<hr>
+<h2 id="hospedagem-no-servidor">Hospedagem no Servidor</h2>
+<h3 id="passo-1-preparar-o-servidor-web">Passo 1: Preparar o Servidor Web</h3>
+<p>Crie a estrutura de diretórios:</p>
+<pre class="hljs"><code><div>https://solustec.info/
+└── instalador/
+    ├── NextcloudSolustec-3.14.3-Setup.exe
+    └── updates.json (opcional - para auto-update)
+</div></code></pre>
+<h3 id="passo-2-fazer-upload-do-instalador">Passo 2: Fazer Upload do Instalador</h3>
+<p><strong>Via FTP/SFTP:</strong></p>
+<pre class="hljs"><code><div>Servidor: solustec.info
+Caminho: /public_html/instalador/
+Arquivo: NextcloudSolustec-3.14.3-Setup.exe
+</div></code></pre>
+<p><strong>Via cPanel:</strong></p>
+<ol>
+<li>Acesse o cPanel do seu servidor</li>
+<li>Vá em <strong>Gerenciador de Arquivos</strong></li>
+<li>Navegue até <code>public_html/</code></li>
+<li>Crie pasta <code>instalador/</code></li>
+<li>Faça upload do arquivo <code>.exe</code></li>
+</ol>
+<h3 id="passo-3-configurar-permiss%C3%B5es">Passo 3: Configurar Permissões</h3>
+<p>Certifique-se de que o arquivo é acessível publicamente:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Se tiver acesso SSH</span>
+chmod 644 /var/www/html/instalador/NextcloudSolustec-3.14.3-Setup.exe
+</div></code></pre>
+<p><strong>Ou via cPanel:</strong></p>
+<ul>
+<li>Clique com botão direito no arquivo</li>
+<li>Selecione <strong>Permissões</strong></li>
+<li>Defina como: <strong>644</strong> (leitura pública)</li>
+</ul>
+<h3 id="passo-4-testar-o-acesso">Passo 4: Testar o Acesso</h3>
+<p>Abra o navegador e teste:</p>
+<pre class="hljs"><code><div>https://solustec.info/instalador/NextcloudSolustec-3.14.3-Setup.exe
+</div></code></pre>
+<p>O download deve iniciar automaticamente. ✅</p>
+<hr>
+<h2 id="publicando-nova-atualiza%C3%A7%C3%A3o">Publicando Nova Atualização</h2>
+<p>Quando houver uma nova versão do Nextcloud para distribuir:</p>
+<h3 id="op%C3%A7%C3%A3o-a-nova-compila%C3%A7%C3%A3o-atualiza%C3%A7%C3%A3o-de-vers%C3%A3o">Opção A: Nova Compilação (Atualização de Versão)</h3>
+<p>Se precisar compilar nova versão do Nextcloud:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># 1. Atualizar o código fonte</span>
+cd C:\nextcloud<span class="hljs-literal">-desktop</span>
+git fetch -<span class="hljs-literal">-tags</span>
+git checkout v3.<span class="hljs-number">15.0</span>  <span class="hljs-comment"># Nova versão</span>
+
+<span class="hljs-comment"># 2. Recompilar</span>
+cd C:\Users\Admin\Desktop\desktop\nextcloud<span class="hljs-literal">-custom</span>\scripts
+.\<span class="hljs-number">04</span><span class="hljs-literal">-compilar</span><span class="hljs-literal">-nextcloud</span>.ps1
+
+<span class="hljs-comment"># 3. Copiar DLLs</span>
+.\<span class="hljs-number">06</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1
+
+<span class="hljs-comment"># 4. Gerar novo instalador</span>
+cd C:\nextcloud<span class="hljs-literal">-desktop</span>\installer
+
+<span class="hljs-comment"># Editar o arquivo .nsi e atualizar a versão:</span>
+<span class="hljs-comment"># !define VERSION "3.15.0"</span>
+
+&amp; <span class="hljs-string">"C:\Program Files (x86)\NSIS\makensis.exe"</span> nextcloud<span class="hljs-literal">-solustec</span><span class="hljs-literal">-installer</span>.nsi
+</div></code></pre>
+<h3 id="op%C3%A7%C3%A3o-b-redistribuir-vers%C3%A3o-atual">Opção B: Redistribuir Versão Atual</h3>
+<p>Se já tem o instalador pronto:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Copiar instalador para área de distribuição</span>
+<span class="hljs-built_in">Copy-Item</span> <span class="hljs-string">"C:\nextcloud-desktop\installer\NextcloudSolustec-3.14.3-Setup.exe"</span> <span class="hljs-literal">-Destination</span> <span class="hljs-string">".\distribuicao\"</span>
+</div></code></pre>
+<h3 id="upload-para-o-servidor">Upload para o Servidor</h3>
+<p><strong>Via PowerShell (com WinSCP):</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Instalar WinSCP se necessário</span>
+<span class="hljs-comment"># winget install WinSCP.WinSCP</span>
+
+<span class="hljs-comment"># Fazer upload</span>
+<span class="hljs-variable">$sessionOptions</span> = <span class="hljs-built_in">New-Object</span> WinSCP.SessionOptions <span class="hljs-literal">-Property</span> <span class="hljs-selector-tag">@</span>{
+    Protocol = [<span class="hljs-type">WinSCP.Protocol</span>]::Sftp
+    HostName = <span class="hljs-string">"solustec.info"</span>
+    UserName = <span class="hljs-string">"seu_usuario"</span>
+    Password = <span class="hljs-string">"sua_senha"</span>
+}
+
+<span class="hljs-variable">$session</span> = <span class="hljs-built_in">New-Object</span> WinSCP.Session
+<span class="hljs-variable">$session</span>.Open(<span class="hljs-variable">$sessionOptions</span>)
+
+<span class="hljs-variable">$session</span>.PutFiles(<span class="hljs-string">".\NextcloudSolustec-3.15.0-Setup.exe"</span>, <span class="hljs-string">"/public_html/instalador/"</span>).Check()
+
+<span class="hljs-variable">$session</span>.Dispose()
+</div></code></pre>
+<p><strong>Via FTP Cliente (FileZilla):</strong></p>
+<ol>
+<li>Abra FileZilla</li>
+<li>Conecte ao servidor solustec.info</li>
+<li>Navegue até <code>/public_html/instalador/</code></li>
+<li>Arraste o arquivo <code>.exe</code> para o servidor</li>
+</ol>
+<h3 id="comunicar-aos-usu%C3%A1rios">Comunicar aos Usuários</h3>
+<p>Envie email para os usuários:</p>
+<pre class="hljs"><code><div>Assunto: Nova atualização disponível - Nextcloud Solustec 3.15.0
+
+Olá,
+
+Uma nova versão do Nextcloud Solustec está disponível para download.
+
+🔗 Link para download:
+https://solustec.info/instalador/NextcloudSolustec-3.15.0-Setup.exe
+
+📋 Novidades:
+- [Liste as melhorias]
+- [Liste as correções]
+
+📥 Instruções de instalação:
+1. Feche o Nextcloud se estiver aberto
+2. Baixe o instalador no link acima
+3. Execute o instalador
+4. Siga as instruções na tela
+
+Qualquer dúvida, entre em contato.
+
+Atenciosamente,
+Equipe Solustec
+</div></code></pre>
+<hr>
+<h2 id="sistema-de-auto-update-opcional">Sistema de Auto-Update (Opcional)</h2>
+<p>Se deseja implementar verificação automática de atualizações:</p>
+<h3 id="criar-arquivo-de-metadados">Criar Arquivo de Metadados</h3>
+<p>Crie um arquivo <code>updates.json</code> no servidor:</p>
+<p><strong>Caminho:</strong> <code>https://solustec.info/instalador/updates.json</code></p>
+<p><strong>Conteúdo:</strong></p>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"version"</span>: <span class="hljs-string">"3.14.3"</span>,
+  <span class="hljs-attr">"versionCode"</span>: <span class="hljs-number">31403</span>,
+  <span class="hljs-attr">"downloadUrl"</span>: <span class="hljs-string">"https://solustec.info/instalador/NextcloudSolustec-3.14.3-Setup.exe"</span>,
+  <span class="hljs-attr">"releaseDate"</span>: <span class="hljs-string">"2025-12-22"</span>,
+  <span class="hljs-attr">"releaseNotes"</span>: {
+    <span class="hljs-attr">"pt-BR"</span>: [
+      <span class="hljs-string">"Versão inicial customizada para Solustec"</span>,
+      <span class="hljs-string">"Sincronização otimizada e estável"</span>,
+      <span class="hljs-string">"Branding Solustec aplicado"</span>,
+      <span class="hljs-string">"Melhorias de desempenho"</span>
+    ],
+    <span class="hljs-attr">"en"</span>: [
+      <span class="hljs-string">"Initial Solustec customized version"</span>,
+      <span class="hljs-string">"Optimized and stable synchronization"</span>,
+      <span class="hljs-string">"Solustec branding applied"</span>,
+      <span class="hljs-string">"Performance improvements"</span>
+    ]
+  },
+  <span class="hljs-attr">"minimumVersion"</span>: <span class="hljs-string">"3.0.0"</span>,
+  <span class="hljs-attr">"fileSize"</span>: <span class="hljs-number">18874368</span>,
+  <span class="hljs-attr">"fileHash"</span>: {
+    <span class="hljs-attr">"sha256"</span>: <span class="hljs-string">"abc123..."</span>
+  },
+  <span class="hljs-attr">"changelog"</span>: <span class="hljs-string">"https://solustec.info/instalador/changelog.html"</span>,
+  <span class="hljs-attr">"mandatory"</span>: <span class="hljs-literal">false</span>
+}
+</div></code></pre>
+<h3 id="estrutura-completa-do-servidor">Estrutura Completa do Servidor</h3>
+<pre class="hljs"><code><div>https://solustec.info/instalador/
+├── updates.json                                 # Metadados da versão atual
+├── NextcloudSolustec-3.14.3-Setup.exe          # Instalador atual
+├── NextcloudSolustec-3.15.0-Setup.exe          # Próxima versão
+├── changelog.html                               # Log de mudanças (opcional)
+└── archive/                                     # Versões antigas (opcional)
+    ├── NextcloudSolustec-3.14.2-Setup.exe
+    └── NextcloudSolustec-3.14.1-Setup.exe
+</div></code></pre>
+<h3 id="configurar-cors-se-necess%C3%A1rio">Configurar CORS (se necessário)</h3>
+<p>Se o cliente não conseguir acessar o arquivo JSON, configure CORS no servidor:</p>
+<p><strong>Apache (.htaccess):</strong></p>
+<pre class="hljs"><code><div><span class="hljs-section">&lt;FilesMatch "\.(json)$"&gt;</span>
+    <span class="hljs-attribute"><span class="hljs-nomarkup">Header</span></span> set Access-Control-Allow-Origin <span class="hljs-string">"*"</span>
+    <span class="hljs-attribute"><span class="hljs-nomarkup">Header</span></span> set Access-Control-Allow-Methods <span class="hljs-string">"GET, OPTIONS"</span>
+    <span class="hljs-attribute"><span class="hljs-nomarkup">Header</span></span> set Access-Control-Allow-Headers <span class="hljs-string">"Content-Type"</span>
+<span class="hljs-section">&lt;/FilesMatch&gt;</span>
+</div></code></pre>
+<p><strong>Nginx:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-attribute">location</span> /instalador/ {
+    <span class="hljs-attribute">add_header</span> Access-Control-Allow-Origin *;
+    <span class="hljs-attribute">add_header</span> Access-Control-Allow-Methods <span class="hljs-string">"GET, OPTIONS"</span>;
+    <span class="hljs-attribute">add_header</span> Access-Control-Allow-Headers <span class="hljs-string">"Content-Type"</span>;
+}
+</div></code></pre>
+<h3 id="atualizar-metadados-para-nova-vers%C3%A3o">Atualizar Metadados para Nova Versão</h3>
+<p>Quando publicar versão 3.15.0, atualize o <code>updates.json</code>:</p>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"version"</span>: <span class="hljs-string">"3.15.0"</span>,
+  <span class="hljs-attr">"versionCode"</span>: <span class="hljs-number">31500</span>,
+  <span class="hljs-attr">"downloadUrl"</span>: <span class="hljs-string">"https://solustec.info/instalador/NextcloudSolustec-3.15.0-Setup.exe"</span>,
+  <span class="hljs-attr">"releaseDate"</span>: <span class="hljs-string">"2026-01-15"</span>,
+  <span class="hljs-attr">"releaseNotes"</span>: {
+    <span class="hljs-attr">"pt-BR"</span>: [
+      <span class="hljs-string">"Nova funcionalidade X adicionada"</span>,
+      <span class="hljs-string">"Correção de bug Y"</span>,
+      <span class="hljs-string">"Melhorias de estabilidade"</span>
+    ]
+  },
+  <span class="hljs-attr">"minimumVersion"</span>: <span class="hljs-string">"3.14.0"</span>,
+  <span class="hljs-attr">"fileSize"</span>: <span class="hljs-number">19123456</span>,
+  <span class="hljs-attr">"mandatory"</span>: <span class="hljs-literal">false</span>
+}
+</div></code></pre>
+<h3 id="como-o-cliente-detecta">Como o Cliente Detecta</h3>
+<p>O cliente Nextcloud instalado:</p>
+<ol>
+<li>Verifica <code>updates.json</code> periodicamente (a cada 7 dias por padrão)</li>
+<li>Compara versão instalada com versão no JSON</li>
+<li>Se houver nova versão, exibe notificação</li>
+<li>Usuário clica em &quot;Atualizar&quot; e faz download</li>
+<li>Instalação pode ser manual ou automática (depende da implementação)</li>
+</ol>
+<hr>
+<h2 id="perguntas-frequentes">Perguntas Frequentes</h2>
+<h3 id="%E2%9D%93-preciso-realmente-configurar-auto-update">❓ Preciso realmente configurar auto-update?</h3>
+<p><strong>Não!</strong> O método de download manual é perfeitamente válido e funciona muito bem. Muitas empresas preferem assim para ter controle total.</p>
+<h3 id="%E2%9D%93-como-sei-qual-vers%C3%A3o-os-usu%C3%A1rios-est%C3%A3o-usando">❓ Como sei qual versão os usuários estão usando?</h3>
+<p>Cada usuário pode verificar em:</p>
+<ul>
+<li>Abrir Nextcloud</li>
+<li>Clique no ícone na bandeja do sistema</li>
+<li><strong>Configurações</strong> → <strong>Sobre</strong></li>
+<li>Verá: &quot;Nextcloud - Solustec 3.14.3&quot;</li>
+</ul>
+<h3 id="%E2%9D%93-posso-hospedar-em-outro-servidor">❓ Posso hospedar em outro servidor?</h3>
+<p>Sim! Mas precisará recompilar o Nextcloud alterando a URL em <code>NEXTCLOUD.cmake</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">set</span>( APPLICATION_UPDATE_URL <span class="hljs-string">"https://seu-servidor.com/updates"</span> CACHE <span class="hljs-keyword">STRING</span> <span class="hljs-string">"URL for updater"</span> )
+</div></code></pre>
+<p>Depois recompile seguindo o manual de instalação.</p>
+<h3 id="%E2%9D%93-os-usu%C3%A1rios-perder%C3%A3o-dados-ao-atualizar">❓ Os usuários perderão dados ao atualizar?</h3>
+<p>Não! A atualização preserva:</p>
+<ul>
+<li>✅ Configurações de conta</li>
+<li>✅ Pastas sincronizadas</li>
+<li>✅ Credenciais salvas</li>
+<li>✅ Histórico de sincronização</li>
+</ul>
+<h3 id="%E2%9D%93-preciso-desinstalar-vers%C3%A3o-antiga-antes">❓ Preciso desinstalar versão antiga antes?</h3>
+<p>Não! O instalador atualiza automaticamente. Mas é recomendado:</p>
+<ol>
+<li>Fechar o Nextcloud antes de instalar</li>
+<li>Executar o novo instalador</li>
+<li>Ele detecta e atualiza automaticamente</li>
+</ol>
+<h3 id="%E2%9D%93-como-for%C3%A7ar-todos-a-atualizarem">❓ Como forçar todos a atualizarem?</h3>
+<p><strong>Com auto-update:</strong> Defina <code>&quot;mandatory&quot;: true</code> no <code>updates.json</code></p>
+<p><strong>Sem auto-update:</strong> Envie comunicado oficial solicitando atualização obrigatória</p>
+<h3 id="%E2%9D%93-posso-testar-antes-de-distribuir">❓ Posso testar antes de distribuir?</h3>
+<p>Sim! Recomendado:</p>
+<ol>
+<li>Instale em máquina de teste ou VM</li>
+<li>Teste todas as funcionalidades</li>
+<li>Verifique sincronização</li>
+<li>Só então distribua para todos</li>
+</ol>
+<h3 id="%E2%9D%93-quanto-espa%C3%A7o-preciso-no-servidor">❓ Quanto espaço preciso no servidor?</h3>
+<p>Para cada versão:</p>
+<ul>
+<li>Instalador: ~18-25 MB</li>
+<li>Arquivo JSON: &lt; 1 KB</li>
+<li>Total por versão: ~25 MB</li>
+</ul>
+<p>Recomendado: Manter 2-3 versões (últimas) = ~75 MB</p>
+<h3 id="%E2%9D%93-preciso-certificado-ssl">❓ Preciso certificado SSL?</h3>
+<p><strong>Altamente recomendado!</strong></p>
+<ul>
+<li>✅ Segurança no download</li>
+<li>✅ Navegadores não bloqueiam</li>
+<li>✅ Mais profissional</li>
+</ul>
+<p>Use Let's Encrypt (gratuito) ou certificado pago.</p>
+<h3 id="%E2%9D%93-como-remover-vers%C3%B5es-antigas">❓ Como remover versões antigas?</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># Via PowerShell (se tiver acesso SSH)</span>
+ssh usuario@solustec.info
+cd /var/www/html/instalador
+mkdir archive
+mv NextcloudSolustec<span class="hljs-literal">-3</span>.<span class="hljs-number">14.2</span><span class="hljs-literal">-Setup</span>.exe archive/
+</div></code></pre>
+<p>Ou via cPanel:</p>
+<ol>
+<li>Acesse gerenciador de arquivos</li>
+<li>Mova versões antigas para pasta <code>archive/</code></li>
+<li>Ou delete se não precisar manter</li>
+</ol>
+<hr>
+<h2 id="%F0%9F%93%8B-checklist-de-implementa%C3%A7%C3%A3o">📋 Checklist de Implementação</h2>
+<h3 id="m%C3%A9todo-simples-download-manual">Método Simples (Download Manual)</h3>
+<ul>
+<li><input type="checkbox" id="checkbox0"><label for="checkbox0">Criar pasta </label><code>/instalador/</code> no servidor</li>
+<li><input type="checkbox" id="checkbox1"><label for="checkbox1">Fazer upload do instalador </label><code>.exe</code></li>
+<li><input type="checkbox" id="checkbox2"><label for="checkbox2">Testar download direto no navegador</label></li>
+<li><input type="checkbox" id="checkbox3"><label for="checkbox3">Configurar permissões de leitura pública</label></li>
+<li><input type="checkbox" id="checkbox4"><label for="checkbox4">Certificar que HTTPS está ativo</label></li>
+<li><input type="checkbox" id="checkbox5"><label for="checkbox5">Criar template de email para comunicar atualizações</label></li>
+<li><input type="checkbox" id="checkbox6"><label for="checkbox6">Documentar processo internamente</label></li>
+<li><input type="checkbox" id="checkbox7"><label for="checkbox7">Testar em máquina limpa</label></li>
+</ul>
+<h3 id="m%C3%A9todo-avan%C3%A7ado-auto-update">Método Avançado (Auto-Update)</h3>
+<ul>
+<li><input type="checkbox" id="checkbox8"><label for="checkbox8">Tudo do método simples +</label></li>
+<li><input type="checkbox" id="checkbox9"><label for="checkbox9">Criar arquivo </label><code>updates.json</code></li>
+<li><input type="checkbox" id="checkbox10"><label for="checkbox10">Preencher informações corretas (versão, URL, etc)</label></li>
+<li><input type="checkbox" id="checkbox11"><label for="checkbox11">Configurar CORS se necessário</label></li>
+<li><input type="checkbox" id="checkbox12"><label for="checkbox12">Testar se JSON é acessível publicamente</label></li>
+<li><input type="checkbox" id="checkbox13"><label for="checkbox13">Validar JSON em validador online</label></li>
+<li><input type="checkbox" id="checkbox14"><label for="checkbox14">Testar verificação de atualização no cliente</label></li>
+<li><input type="checkbox" id="checkbox15"><label for="checkbox15">Criar processo de atualização do JSON</label></li>
+<li><input type="checkbox" id="checkbox16"><label for="checkbox16">Documentar fluxo de publicação</label></li>
+</ul>
+<hr>
+<h2 id="%F0%9F%94%92-boas-pr%C3%A1ticas-de-seguran%C3%A7a">🔒 Boas Práticas de Segurança</h2>
+<h3 id="1-use-https">1. Use HTTPS</h3>
+<p>Sempre use SSL/TLS:</p>
+<pre class="hljs"><code><div>✅ https://solustec.info/instalador/...
+❌ http://solustec.info/instalador/...
+</div></code></pre>
+<h3 id="2-verifique-hashes-opcional-mas-recomendado">2. Verifique Hashes (Opcional mas Recomendado)</h3>
+<p>Gere hash SHA256 do instalador:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># No Windows PowerShell</span>
+<span class="hljs-built_in">Get-FileHash</span> <span class="hljs-literal">-Algorithm</span> SHA256 <span class="hljs-string">"NextcloudSolustec-3.14.3-Setup.exe"</span>
+
+<span class="hljs-comment"># Resultado:</span>
+<span class="hljs-comment"># SHA256: abc123def456...</span>
+</div></code></pre>
+<p>Adicione ao <code>updates.json</code> para validação.</p>
+<h3 id="3-assine-digitalmente-opcional">3. Assine Digitalmente (Opcional)</h3>
+<p>Para maior confiança:</p>
+<ol>
+<li>Adquira certificado de code signing</li>
+<li>Assine o instalador <code>.exe</code></li>
+<li>Windows não exibirá aviso &quot;Editor desconhecido&quot;</li>
+</ol>
+<h3 id="4-controle-de-acesso">4. Controle de Acesso</h3>
+<p>Se quiser restringir downloads:</p>
+<ul>
+<li>Configure autenticação básica no servidor</li>
+<li>Use tokens de acesso temporários</li>
+<li>Implemente portal de downloads interno</li>
+</ul>
+<h3 id="5-backup-de-vers%C3%B5es">5. Backup de Versões</h3>
+<p>Mantenha backup das versões:</p>
+<pre class="hljs"><code><div>backup/
+├── NextcloudSolustec-3.14.3-Setup.exe
+├── NextcloudSolustec-3.14.2-Setup.exe
+└── NextcloudSolustec-3.14.1-Setup.exe
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%93%9E-suporte">📞 Suporte</h2>
+<h3 id="problemas-comuns">Problemas Comuns</h3>
+<p><strong>&quot;O link não funciona&quot;</strong></p>
+<ul>
+<li>Verifique se arquivo foi enviado corretamente</li>
+<li>Teste em navegador anônimo</li>
+<li>Confirme permissões do arquivo</li>
+</ul>
+<p><strong>&quot;Download muito lento&quot;</strong></p>
+<ul>
+<li>Verifique banda do servidor</li>
+<li>Use CDN se disponível</li>
+<li>Comprima arquivo (já está comprimido no NSIS)</li>
+</ul>
+<p><strong>&quot;Usuários não recebem notificação de atualização&quot;</strong></p>
+<ul>
+<li>Verifique se <code>updates.json</code> está acessível</li>
+<li>Confirme formato JSON válido</li>
+<li>Certifique que versão no JSON é maior que instalada</li>
+</ul>
+<h3 id="contatos">Contatos</h3>
+<ul>
+<li><strong>Email Suporte</strong>: suporte@solustec.info</li>
+<li><strong>Website</strong>: https://solustec.info</li>
+<li><strong>Documentação</strong>: https://solustec.info/docs/nextcloud</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%96-resumo-r%C3%A1pido">📖 Resumo Rápido</h2>
+<h3 id="para-come%C3%A7ar-agora-5-minutos">Para Começar AGORA (5 minutos):</h3>
+<ol>
+<li>Acesse seu servidor web (cPanel/FTP)</li>
+<li>Crie pasta <code>instalador/</code></li>
+<li>Faça upload do arquivo <code>NextcloudSolustec-3.14.3-Setup.exe</code></li>
+<li>Teste: <code>https://solustec.info/instalador/NextcloudSolustec-3.14.3-Setup.exe</code></li>
+<li>Envie link para usuários</li>
+</ol>
+<p><strong>Pronto! Sistema básico funcionando.</strong> ✅</p>
+<h3 id="para-implementar-auto-update-30-minutos">Para Implementar Auto-Update (30 minutos):</h3>
+<ol>
+<li>Faça tudo acima</li>
+<li>Crie arquivo <code>updates.json</code> com dados da versão</li>
+<li>Faça upload do JSON</li>
+<li>Teste acessando: <code>https://solustec.info/instalador/updates.json</code></li>
+<li>Cliente verificará automaticamente</li>
+</ol>
+<hr>
+<h2 id="%F0%9F%93%85-cronograma-sugerido">📅 Cronograma Sugerido</h2>
+<p><strong>Semana 1:</strong></p>
+<ul>
+<li>Configurar servidor e hospedar instalador atual</li>
+<li>Testar downloads</li>
+<li>Distribuir para grupo piloto (5-10 usuários)</li>
+</ul>
+<p><strong>Semana 2:</strong></p>
+<ul>
+<li>Coletar feedback do piloto</li>
+<li>Ajustar se necessário</li>
+<li>Distribuir para todos os usuários</li>
+</ul>
+<p><strong>Semana 3:</strong></p>
+<ul>
+<li>Monitorar adoção</li>
+<li>Resolver problemas reportados</li>
+<li>Documentar lições aprendidas</li>
+</ul>
+<p><strong>Futuro:</strong></p>
+<ul>
+<li>Implementar auto-update (se desejado)</li>
+<li>Estabelecer cronograma de atualizações</li>
+<li>Manter versões atualizadas</li>
+</ul>
+<hr>
+<p><strong>Documento criado em:</strong> 22 de Dezembro de 2025<br>
+<strong>Versão do Manual:</strong> 1.0<br>
+<strong>Nextcloud Versão:</strong> 3.14.3<br>
+<strong>Contato:</strong> suporte@solustec.info</p>
+<hr>
+<h2 id="anexo-script-de-upload-automatizado">Anexo: Script de Upload Automatizado</h2>
+<p>Para facilitar futuras atualizações, salve este script como <code>publicar-atualizacao.ps1</code>:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># ========================================</span>
+<span class="hljs-comment"># Script de Publicação de Atualização</span>
+<span class="hljs-comment"># Nextcloud Solustec</span>
+<span class="hljs-comment"># ========================================</span>
+
+<span class="hljs-keyword">param</span>(
+    [<span class="hljs-type">Parameter</span>(<span class="hljs-type">Mandatory</span>=<span class="hljs-variable">$true</span>)]
+    [<span class="hljs-built_in">string</span>]<span class="hljs-variable">$InstaladorPath</span>,
+    
+    [<span class="hljs-type">Parameter</span>(<span class="hljs-type">Mandatory</span>=<span class="hljs-variable">$true</span>)]
+    [<span class="hljs-built_in">string</span>]<span class="hljs-variable">$Versao</span>,
+    
+    [<span class="hljs-built_in">string</span>]<span class="hljs-variable">$ServidorFTP</span> = <span class="hljs-string">"ftp.solustec.info"</span>,
+    [<span class="hljs-built_in">string</span>]<span class="hljs-variable">$Usuario</span> = <span class="hljs-string">"seu_usuario"</span>,
+    [<span class="hljs-built_in">string</span>]<span class="hljs-variable">$Senha</span> = <span class="hljs-string">"sua_senha"</span>
+)
+
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"========================================"</span> <span class="hljs-literal">-ForegroundColor</span> Cyan
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"Publicando Nextcloud Solustec <span class="hljs-variable">$Versao</span>"</span> <span class="hljs-literal">-ForegroundColor</span> Cyan
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"========================================`n"</span> <span class="hljs-literal">-ForegroundColor</span> Cyan
+
+<span class="hljs-comment"># Validar arquivo</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-operator">-not</span> (<span class="hljs-built_in">Test-Path</span> <span class="hljs-variable">$InstaladorPath</span>)) {
+    <span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"❌ Erro: Instalador não encontrado: <span class="hljs-variable">$InstaladorPath</span>"</span> <span class="hljs-literal">-ForegroundColor</span> Red
+    <span class="hljs-keyword">exit</span> <span class="hljs-number">1</span>
+}
+
+<span class="hljs-variable">$nomeArquivo</span> = <span class="hljs-string">"NextcloudSolustec-<span class="hljs-variable">$Versao</span>-Setup.exe"</span>
+<span class="hljs-variable">$tamanho</span> = (<span class="hljs-built_in">Get-Item</span> <span class="hljs-variable">$InstaladorPath</span>).Length
+<span class="hljs-variable">$tamanhoMB</span> = [<span class="hljs-type">math</span>]::Round(<span class="hljs-variable">$tamanho</span> / <span class="hljs-number">1</span>MB, <span class="hljs-number">2</span>)
+
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"📦 Arquivo: <span class="hljs-variable">$nomeArquivo</span>"</span> <span class="hljs-literal">-ForegroundColor</span> Green
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"📊 Tamanho: <span class="hljs-variable">$tamanhoMB</span> MB`n"</span> <span class="hljs-literal">-ForegroundColor</span> Green
+
+<span class="hljs-comment"># Calcular hash</span>
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"[1/4] Calculando hash SHA256..."</span> <span class="hljs-literal">-ForegroundColor</span> Yellow
+<span class="hljs-variable">$hash</span> = (<span class="hljs-built_in">Get-FileHash</span> <span class="hljs-literal">-Algorithm</span> SHA256 <span class="hljs-variable">$InstaladorPath</span>).Hash
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"✓ Hash: <span class="hljs-variable">$hash</span>`n"</span> <span class="hljs-literal">-ForegroundColor</span> Green
+
+<span class="hljs-comment"># Copiar para diretório local</span>
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"[2/4] Preparando upload..."</span> <span class="hljs-literal">-ForegroundColor</span> Yellow
+<span class="hljs-variable">$tempDir</span> = <span class="hljs-string">"<span class="hljs-variable">$env:TEMP</span>\nextcloud-upload"</span>
+<span class="hljs-built_in">New-Item</span> <span class="hljs-literal">-ItemType</span> Directory <span class="hljs-literal">-Path</span> <span class="hljs-variable">$tempDir</span> <span class="hljs-literal">-Force</span> | <span class="hljs-built_in">Out-Null</span>
+<span class="hljs-built_in">Copy-Item</span> <span class="hljs-variable">$InstaladorPath</span> <span class="hljs-string">"<span class="hljs-variable">$tempDir</span>\<span class="hljs-variable">$nomeArquivo</span>"</span> <span class="hljs-literal">-Force</span>
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"✓ Arquivo preparado`n"</span> <span class="hljs-literal">-ForegroundColor</span> Green
+
+<span class="hljs-comment"># Criar JSON de atualização</span>
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"[3/4] Gerando updates.json..."</span> <span class="hljs-literal">-ForegroundColor</span> Yellow
+<span class="hljs-variable">$updatesJson</span> = <span class="hljs-selector-tag">@</span>{
+    version = <span class="hljs-variable">$Versao</span>
+    versionCode = <span class="hljs-variable">$Versao</span> <span class="hljs-operator">-replace</span> <span class="hljs-string">'\.'</span>,<span class="hljs-string">''</span>
+    downloadUrl = <span class="hljs-string">"https://solustec.info/instalador/<span class="hljs-variable">$nomeArquivo</span>"</span>
+    releaseDate = (<span class="hljs-built_in">Get-Date</span> <span class="hljs-literal">-Format</span> <span class="hljs-string">"yyyy-MM-dd"</span>)
+    fileSize = <span class="hljs-variable">$tamanho</span>
+    fileHash = <span class="hljs-selector-tag">@</span>{
+        sha256 = <span class="hljs-variable">$hash</span>
+    }
+    releaseNotes = <span class="hljs-selector-tag">@</span>{
+        <span class="hljs-string">"pt-BR"</span> = <span class="hljs-selector-tag">@</span>(
+            <span class="hljs-string">"Nova versão <span class="hljs-variable">$Versao</span> disponível"</span>,
+            <span class="hljs-string">"Verifique o changelog para detalhes"</span>
+        )
+    }
+    mandatory = <span class="hljs-variable">$false</span>
+} | <span class="hljs-built_in">ConvertTo-Json</span> <span class="hljs-literal">-Depth</span> <span class="hljs-number">5</span>
+
+<span class="hljs-built_in">Set-Content</span> <span class="hljs-string">"<span class="hljs-variable">$tempDir</span>\updates.json"</span> <span class="hljs-literal">-Value</span> <span class="hljs-variable">$updatesJson</span>
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"✓ updates.json criado`n"</span> <span class="hljs-literal">-ForegroundColor</span> Green
+
+<span class="hljs-comment"># Upload via FTP</span>
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"[4/4] Fazendo upload para servidor..."</span> <span class="hljs-literal">-ForegroundColor</span> Yellow
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"⏳ Isso pode levar alguns minutos...`n"</span> <span class="hljs-literal">-ForegroundColor</span> Yellow
+
+<span class="hljs-comment"># Aqui você implementaria o upload FTP/SFTP</span>
+<span class="hljs-comment"># Exemplo com WinSCP ou similar</span>
+
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"✅ CONCLUÍDO!"</span> <span class="hljs-literal">-ForegroundColor</span> Green
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"`nArquivos prontos em: <span class="hljs-variable">$tempDir</span>"</span> <span class="hljs-literal">-ForegroundColor</span> White
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"📋 Próximos passos:"</span> <span class="hljs-literal">-ForegroundColor</span> Cyan
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"  1. Faça upload manual para https://solustec.info/instalador/"</span> <span class="hljs-literal">-ForegroundColor</span> White
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"  2. Teste o download"</span> <span class="hljs-literal">-ForegroundColor</span> White
+<span class="hljs-built_in">Write-Host</span> <span class="hljs-string">"  3. Comunique aos usuários`n"</span> <span class="hljs-literal">-ForegroundColor</span> White
+
+<span class="hljs-comment"># Abrir pasta</span>
+<span class="hljs-built_in">Start-Process</span> <span class="hljs-variable">$tempDir</span>
+</div></code></pre>
+<p><strong>Uso do script:</strong></p>
+<pre class="hljs"><code><div>.\publicar<span class="hljs-literal">-atualizacao</span>.ps1 <span class="hljs-literal">-InstaladorPath</span> <span class="hljs-string">"C:\path\to\NextcloudSolustec-3.15.0-Setup.exe"</span> <span class="hljs-literal">-Versao</span> <span class="hljs-string">"3.15.0"</span>
+</div></code></pre>
+<hr>
+<p><strong>FIM DO MANUAL</strong> 📘</p>
+
+</body>
+</html>

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MANUAL-INSTALACAO-SOLUSTEC.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%F0%9F%9F%A6-manual-de-compila%C3%A7%C3%A3o-e-customiza%C3%A7%C3%A3o-nextcloud-desktop---solustec">🟦 Manual de Compilação e Customização Nextcloud Desktop - Solustec</h1>
+<h2 id="objetivo">Objetivo</h2>
+<p>Compilar o Nextcloud Desktop 3.14.3 para Windows com branding Solustec, update customizado e empacotamento para distribuição.</p>
+<hr>
+<h2 id="pr%C3%A9-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Windows 10/11 64 bits</strong></li>
+<li><strong>Visual Studio 2022 ou 2026</strong> (com C++ Desktop Development)</li>
+<li><strong>CMake 3.16+</strong></li>
+<li><strong>Git para Windows</strong></li>
+<li><strong>Qt 6.10.1</strong> (msvc2022_64)</li>
+<li><strong>vcpkg</strong> (gerenciador de pacotes C++)</li>
+<li><strong>Inkscape</strong> (para processar ícones SVG → PNG)</li>
+<li><strong>Doxygen</strong> (para gerar documentação, opcional mas recomendado)</li>
+<li><strong>NSIS</strong> (para criar o instalador final)</li>
+<li><strong>Espaço livre:</strong> 15GB+</li>
+</ul>
+<hr>
+<h2 id="passo-a-passo-completo">Passo a Passo Completo</h2>
+<h3 id="1-instalar-ferramentas-essenciais">1. Instalar ferramentas essenciais</h3>
+<p><strong>1.1. Visual Studio 2022 Community</strong></p>
+<ul>
+<li>Baixe: https://visualstudio.microsoft.com/vs/community/</li>
+<li>Durante instalação, selecione: &quot;Desenvolvimento para Desktop com C++&quot;</li>
+<li>Inclui: CMake, compiladores MSVC, Windows SDK</li>
+</ul>
+<p><strong>1.2. Git para Windows</strong></p>
+<ul>
+<li>Baixe: https://git-scm.com/download/win</li>
+<li>Instale com as opções padrão</li>
+<li>Adicione ao PATH do sistema</li>
+</ul>
+<p><strong>1.3. Inkscape</strong></p>
+<ul>
+<li>Baixe: https://inkscape.org/release/</li>
+<li>Instale na pasta padrão: <code>C:\Program Files\Inkscape</code></li>
+<li>Necessário para converter ícones SVG em PNG durante a compilação</li>
+<li>Adicione ao PATH: <code>C:\Program Files\Inkscape\bin</code></li>
+</ul>
+<p><strong>1.4. Doxygen (opcional, mas recomendado)</strong></p>
+<ul>
+<li>Baixe: https://www.doxygen.nl/download.html</li>
+<li>Instale na pasta padrão: <code>C:\Program Files\doxygen</code></li>
+<li>Usado para gerar documentação da API</li>
+<li>Adicione ao PATH: <code>C:\Program Files\doxygen\bin</code></li>
+</ul>
+<p><strong>1.5. NSIS (Nullsoft Scriptable Install System)</strong></p>
+<ul>
+<li>Baixe: https://nsis.sourceforge.io/Download</li>
+<li>Instale na pasta padrão: <code>C:\Program Files (x86)\NSIS</code></li>
+<li>Necessário para criar o instalador final</li>
+<li>Adicione ao PATH: <code>C:\Program Files (x86)\NSIS</code></li>
+</ul>
+<p><strong>1.6. Qt 6.10.1</strong></p>
+<ul>
+<li>Baixe: https://www.qt.io/download-qt-installer</li>
+<li>Durante instalação, selecione:
+<ul>
+<li>Qt 6.10.1 → MSVC 2022 64-bit</li>
+<li>Qt 5 Compatibility Module</li>
+<li>Additional Libraries → Qt SVG</li>
+</ul>
+</li>
+<li>Caminho de instalação: <code>C:\Qt\6.10.1\msvc2022_64</code></li>
+</ul>
+<p><strong>1.7. vcpkg</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Clonar vcpkg</span>
+cd C:\
+git clone https://github.com/Microsoft/vcpkg.git
+cd vcpkg
+
+<span class="hljs-comment"># Bootstrap (compilar o vcpkg)</span>
+.\bootstrap<span class="hljs-literal">-vcpkg</span>.bat
+
+<span class="hljs-comment"># Integrar com Visual Studio</span>
+.\vcpkg integrate install
+
+<span class="hljs-comment"># Adicionar ao PATH</span>
+[<span class="hljs-type">Environment</span>]::SetEnvironmentVariable(<span class="hljs-string">"Path"</span>, <span class="hljs-variable">$env:Path</span> + <span class="hljs-string">";C:\vcpkg"</span>, <span class="hljs-string">"Machine"</span>)
+</div></code></pre>
+<p><strong>Verificar instalação:</strong></p>
+<pre class="hljs"><code><div>git -<span class="hljs-literal">-version</span>
+cmake -<span class="hljs-literal">-version</span>
+inkscape -<span class="hljs-literal">-version</span>
+doxygen -<span class="hljs-literal">-version</span>
+makensis /VERSION
+vcpkg version
+</div></code></pre>
+<h3 id="2-clonar-e-preparar-scripts">2. Clonar e preparar scripts</h3>
+<pre class="hljs"><code><div>cd C:\Users\Admin\Desktop\desktop
+<span class="hljs-comment"># Baixe ou copie a pasta nextcloud-custom com scripts e temas</span>
+</div></code></pre>
+<h3 id="3-verificar-ambiente">3. Verificar ambiente</h3>
+<pre class="hljs"><code><div>cd nextcloud<span class="hljs-literal">-custom</span>\scripts
+.\<span class="hljs-number">01</span><span class="hljs-literal">-verificar</span><span class="hljs-literal">-ambiente</span>.ps1
+</div></code></pre>
+<p>Este script verifica se todos os pré-requisitos estão instalados corretamente.</p>
+<h3 id="4-instalar-depend%C3%AAncias-b%C3%A1sicas-via-vcpkg">4. Instalar dependências básicas via vcpkg</h3>
+<pre class="hljs"><code><div>.\<span class="hljs-number">02</span><span class="hljs-literal">-instalar</span><span class="hljs-literal">-dependencias</span><span class="hljs-literal">-vcpkg</span>.ps1
+</div></code></pre>
+<p>Instala apenas:</p>
+<ul>
+<li>OpenSSL (criptografia)</li>
+<li>SQLite3 (banco de dados local)</li>
+<li>zlib (compressão)</li>
+</ul>
+<p>As demais dependências virão do Qt 6.10.1.</p>
+<h3 id="5-compilar-qtkeychain">5. Compilar QtKeychain</h3>
+<pre class="hljs"><code><div>.\<span class="hljs-number">03</span><span class="hljs-literal">-compilar</span><span class="hljs-literal">-qtkeychain</span>.ps1
+</div></code></pre>
+<ul>
+<li>Clona o repositório do QtKeychain</li>
+<li>Compila e instala em <code>C:\qtkeychain-install</code></li>
+<li>Verifica: <code>C:\qtkeychain-install\bin\qt6keychain.dll</code></li>
+</ul>
+<h3 id="6-compilar-kf6archive">6. Compilar KF6Archive</h3>
+<pre class="hljs"><code><div>.\<span class="hljs-number">04</span><span class="hljs-literal">-compilar</span><span class="hljs-literal">-kf6archive</span>.ps1
+</div></code></pre>
+<ul>
+<li>Clona o repositório do KF6Archive (KDE)</li>
+<li>Compila e instala em <code>C:\karchive-install</code></li>
+<li>Verifica: <code>C:\karchive-install\bin\KF6Archive.dll</code></li>
+</ul>
+<h3 id="7-baixar-o-c%C3%B3digo-fonte-do-nextcloud">7. Baixar o código-fonte do Nextcloud</h3>
+<pre class="hljs"><code><div>.\<span class="hljs-number">05</span><span class="hljs-literal">-baixar</span><span class="hljs-literal">-nextcloud</span>.ps1
+</div></code></pre>
+<ul>
+<li>Clona o repositório oficial do Nextcloud Desktop 3.14.3</li>
+<li>Prepara estrutura de diretórios</li>
+</ul>
+<h3 id="8-compilar-nextcloud-desktop-build-vanilla">8. Compilar Nextcloud Desktop (build vanilla)</h3>
+<pre class="hljs"><code><div>.\<span class="hljs-number">06</span><span class="hljs-literal">-compilar</span><span class="hljs-literal">-nextcloud</span>.ps1
+</div></code></pre>
+<ul>
+<li>Configura o CMake com todas as dependências</li>
+<li>Compila em modo Release</li>
+<li>Aguarde a build (pode levar 1-3h na primeira vez)</li>
+</ul>
+<h3 id="9-copiar-dlls-necess%C3%A1rias">9. Copiar DLLs necessárias</h3>
+<pre class="hljs"><code><div>.\<span class="hljs-number">07</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1
+</div></code></pre>
+<p>Copia automaticamente todas as DLLs necessárias:</p>
+<ul>
+<li>Do Qt 6.10.1</li>
+<li>Do vcpkg</li>
+<li>Do QtKeychain e KF6Archive</li>
+<li>Plugins do Qt (platforms, imageformats, styles)</li>
+</ul>
+<h3 id="9-copiar-dlls-necess%C3%A1rias">9. Copiar DLLs necessárias</h3>
+<pre class="hljs"><code><div>.\<span class="hljs-number">07</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1
+</div></code></pre>
+<p>Copia automaticamente todas as DLLs necessárias:</p>
+<ul>
+<li>Do Qt 6.10.1</li>
+<li>Do vcpkg</li>
+<li>Do QtKeychain e KF6Archive</li>
+<li>Plugins do Qt (platforms, imageformats, styles)</li>
+</ul>
+<h3 id="10-testar-o-execut%C3%A1vel-vanilla">10. Testar o executável vanilla</h3>
+<pre class="hljs"><code><div><span class="hljs-built_in">Start-Process</span> <span class="hljs-string">"C:\nextcloud-desktop\build\bin\Release\nextcloud.exe"</span>
+</div></code></pre>
+<ul>
+<li>O programa deve abrir normalmente com a interface padrão do Nextcloud</li>
+<li>Teste a conexão com o servidor</li>
+<li>Se faltar alguma DLL, execute novamente: <code>.\07-copiar-dlls.ps1</code></li>
+</ul>
+<h3 id="11-aplicar-customiza%C3%A7%C3%A3o-solustec">11. Aplicar customização Solustec</h3>
+<pre class="hljs"><code><div>.\<span class="hljs-number">08</span><span class="hljs-literal">-aplicar</span><span class="hljs-literal">-customizacao</span><span class="hljs-literal">-solustec</span>.ps1
+</div></code></pre>
+<p>Este script:</p>
+<ul>
+<li>Altera nome da aplicação para &quot;Nextcloud - Solustec&quot;</li>
+<li>Substitui ícones e logos</li>
+<li>Configura URL de update customizada</li>
+<li>Aplica tema Solustec (cores e branding)</li>
+<li>Modifica arquivos de configuração</li>
+</ul>
+<h3 id="12-recompilar-com-customiza%C3%A7%C3%B5es">12. Recompilar com customizações</h3>
+<pre class="hljs"><code><div>cd C:\nextcloud<span class="hljs-literal">-desktop</span>\build
+cmake -<span class="hljs-literal">-build</span> . -<span class="hljs-literal">-config</span> Release
+</div></code></pre>
+<p>Após aplicar as customizações, é necessário recompilar para que as alterações sejam aplicadas ao executável.</p>
+<h3 id="13-copiar-dlls-novamente">13. Copiar DLLs novamente</h3>
+<pre class="hljs"><code><div>cd C:\Users\Admin\Desktop\desktop\nextcloud<span class="hljs-literal">-custom</span>\scripts
+.\<span class="hljs-number">07</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1
+</div></code></pre>
+<p>Garante que todas as DLLs estejam atualizadas após a recompilação.</p>
+<h3 id="14-testar-o-execut%C3%A1vel-customizado">14. Testar o executável customizado</h3>
+<pre class="hljs"><code><div><span class="hljs-built_in">Start-Process</span> <span class="hljs-string">"C:\nextcloud-desktop\build\bin\Release\nextcloud.exe"</span>
+</div></code></pre>
+<p>Verificações:</p>
+<ul>
+<li>✅ Título mostra &quot;Nextcloud - Solustec&quot;</li>
+<li>✅ Logo e ícones customizados aparecem</li>
+<li>✅ Tema Solustec aplicado</li>
+<li>✅ Todas as funcionalidades funcionando</li>
+<li>✅ Conexão com servidor OK</li>
+</ul>
+<h3 id="15-criar-instalador-nsis">15. Criar instalador NSIS</h3>
+<pre class="hljs"><code><div>.\<span class="hljs-number">09</span><span class="hljs-literal">-criar</span><span class="hljs-literal">-instalador</span>.ps1
+</div></code></pre>
+<p>OU manualmente:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># 1. Preparar arquivos para instalador</span>
+cd C:\nextcloud<span class="hljs-literal">-desktop</span>
+<span class="hljs-built_in">New-Item</span> <span class="hljs-literal">-ItemType</span> Directory <span class="hljs-literal">-Path</span> <span class="hljs-string">"installer\files"</span> <span class="hljs-literal">-Force</span>
+<span class="hljs-built_in">Copy-Item</span> <span class="hljs-string">"build\bin\Release\*"</span> <span class="hljs-literal">-Destination</span> <span class="hljs-string">"installer\files\"</span> <span class="hljs-literal">-Recurse</span> <span class="hljs-literal">-Force</span>
+
+<span class="hljs-comment"># 2. Compilar instalador</span>
+cd installer
+makensis nextcloud<span class="hljs-literal">-solustec</span><span class="hljs-literal">-installer</span>.nsi
+</div></code></pre>
+<p><strong>Resultado:</strong></p>
+<ul>
+<li><code>C:\nextcloud-desktop\installer\NextcloudSolustec-3.14.3-Setup.exe</code> (~18-25 MB)</li>
+</ul>
+<h3 id="16-testar-o-instalador">16. Testar o instalador</h3>
+<pre class="hljs"><code><div><span class="hljs-built_in">Start-Process</span> <span class="hljs-string">"C:\nextcloud-desktop\installer\NextcloudSolustec-3.14.3-Setup.exe"</span>
+</div></code></pre>
+<p>Verificar:</p>
+<ul>
+<li>✅ Instalação completa sem erros</li>
+<li>✅ Atalhos criados (Menu Iniciar e Desktop)</li>
+<li>✅ Aplicação inicia corretamente após instalação</li>
+<li>✅ Funcionalidades completas</li>
+<li>✅ Desinstalador funciona corretamente</li>
+</ul>
+<h3 id="17-distribuir">17. Distribuir</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># Copiar para distribuição</span>
+<span class="hljs-built_in">Copy-Item</span> <span class="hljs-string">"C:\nextcloud-desktop\installer\NextcloudSolustec-3.14.3-Setup.exe"</span> `
+          <span class="hljs-literal">-Destination</span> <span class="hljs-string">"C:\Users\Admin\Desktop\desktop\nextcloud-custom\"</span>
+
+<span class="hljs-comment"># Hospedar no servidor (ajuste conforme seu ambiente)</span>
+<span class="hljs-comment"># Upload para: https://solustec.info/instalador/NextcloudSolustec-3.14.3-Setup.exe</span>
+</div></code></pre>
+<hr>
+<h2 id="%E2%9A%A0%EF%B8%8F-troubleshooting---problemas-comuns">⚠️ Troubleshooting - Problemas Comuns</h2>
+<h3 id="inkscape-n%C3%A3o-encontrado-durante-compila%C3%A7%C3%A3o">Inkscape não encontrado durante compilação</h3>
+<p><strong>Erro:</strong> <code>Inkscape not found. SVG icons will not be converted.</code></p>
+<p><strong>Solução:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Adicionar Inkscape ao PATH</span>
+[<span class="hljs-type">Environment</span>]::SetEnvironmentVariable(<span class="hljs-string">"Path"</span>, 
+    <span class="hljs-variable">$env:Path</span> + <span class="hljs-string">";C:\Program Files\Inkscape\bin"</span>, <span class="hljs-string">"Machine"</span>)
+
+<span class="hljs-comment"># Reiniciar PowerShell e verificar</span>
+inkscape -<span class="hljs-literal">-version</span>
+</div></code></pre>
+<h3 id="doxygen-warnings-durante-build">Doxygen warnings durante build</h3>
+<p><strong>Erro:</strong> <code>Doxygen not found. Documentation will not be generated.</code></p>
+<p><strong>Solução:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Instalar Doxygen e adicionar ao PATH</span>
+[<span class="hljs-type">Environment</span>]::SetEnvironmentVariable(<span class="hljs-string">"Path"</span>, 
+    <span class="hljs-variable">$env:Path</span> + <span class="hljs-string">";C:\Program Files\doxygen\bin"</span>, <span class="hljs-string">"Machine"</span>)
+
+<span class="hljs-comment"># Ou desabilitar geração de documentação no CMake</span>
+cmake .. <span class="hljs-literal">-DBUILD_DOCUMENTATION</span>=OFF
+</div></code></pre>
+<h3 id="dlls-faltando-ao-executar">DLLs faltando ao executar</h3>
+<p><strong>Erro:</strong> <code>The code execution cannot proceed because XXX.dll was not found</code></p>
+<p><strong>Solução:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Executar script de cópia de DLLs</span>
+cd C:\Users\Admin\Desktop\desktop\nextcloud<span class="hljs-literal">-custom</span>\scripts
+.\<span class="hljs-number">07</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1
+
+<span class="hljs-comment"># Ou copiar manualmente da fonte apropriada:</span>
+<span class="hljs-comment"># Qt DLLs: C:\Qt\6.10.1\msvc2022_64\bin</span>
+<span class="hljs-comment"># vcpkg DLLs: C:\vcpkg\installed\x64-windows\bin</span>
+<span class="hljs-comment"># QtKeychain: C:\qtkeychain-install\bin</span>
+<span class="hljs-comment"># KF6Archive: C:\karchive-install\bin</span>
+</div></code></pre>
+<h3 id="erro-de-visual-studio-generator">Erro de Visual Studio Generator</h3>
+<p><strong>Erro:</strong> <code>Could not find generator &quot;Visual Studio 18 2026&quot;</code></p>
+<p><strong>Solução:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Usar o gerador correto para sua versão do VS</span>
+<span class="hljs-comment"># Para VS 2022:</span>
+cmake <span class="hljs-literal">-G</span> <span class="hljs-string">"Visual Studio 17 2022"</span> ..
+
+<span class="hljs-comment"># Ou deixar CMake detectar automaticamente:</span>
+cmake ..
+</div></code></pre>
+<h3 id="qt6-n%C3%A3o-encontrado-pelo-cmake">Qt6 não encontrado pelo CMake</h3>
+<p><strong>Erro:</strong> <code>Could not find Qt6</code></p>
+<p><strong>Solução:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Especificar caminho do Qt explicitamente</span>
+cmake <span class="hljs-literal">-DCMAKE_PREFIX_PATH</span>=<span class="hljs-string">"C:\Qt\6.10.1\msvc2022_64"</span> ..
+</div></code></pre>
+<hr>
+<h2 id="scripts-dispon%C3%ADveis">Scripts Disponíveis</h2>
+<p>A pasta <code>nextcloud-custom\scripts</code> contém os seguintes scripts automatizados (em ordem de execução):</p>
+<ol>
+<li><strong>01-verificar-ambiente.ps1</strong> - Verifica se todos os pré-requisitos estão instalados</li>
+<li><strong>02-instalar-dependencias-vcpkg.ps1</strong> - Instala OpenSSL, SQLite3 e zlib via vcpkg</li>
+<li><strong>03-compilar-qtkeychain.ps1</strong> - Compila e instala QtKeychain</li>
+<li><strong>04-compilar-kf6archive.ps1</strong> - Compila e instala KF6Archive</li>
+<li><strong>05-baixar-nextcloud.ps1</strong> - Clona o código-fonte do Nextcloud Desktop</li>
+<li><strong>06-compilar-nextcloud.ps1</strong> - Compila o Nextcloud Desktop (vanilla)</li>
+<li><strong>07-copiar-dlls.ps1</strong> - Copia todas as DLLs necessárias</li>
+<li><strong>08-aplicar-customizacao-solustec.ps1</strong> - Aplica branding e customizações Solustec</li>
+<li><strong>09-criar-instalador.ps1</strong> - Gera o instalador NSIS final</li>
+</ol>
+<p><strong>Recomendação de uso (ordem completa):</strong></p>
+<pre class="hljs"><code><div>cd C:\Users\Admin\Desktop\desktop\nextcloud<span class="hljs-literal">-custom</span>\scripts
+
+<span class="hljs-comment"># Fase 1: Preparação do Ambiente</span>
+.\<span class="hljs-number">01</span><span class="hljs-literal">-verificar</span><span class="hljs-literal">-ambiente</span>.ps1
+
+<span class="hljs-comment"># Fase 2: Dependências Básicas</span>
+.\<span class="hljs-number">02</span><span class="hljs-literal">-instalar</span><span class="hljs-literal">-dependencias</span><span class="hljs-literal">-vcpkg</span>.ps1      <span class="hljs-comment"># OpenSSL, SQLite3, zlib</span>
+
+<span class="hljs-comment"># Fase 3: Compilar Dependências Manuais</span>
+.\<span class="hljs-number">03</span><span class="hljs-literal">-compilar</span><span class="hljs-literal">-qtkeychain</span>.ps1              <span class="hljs-comment"># QtKeychain</span>
+.\<span class="hljs-number">04</span><span class="hljs-literal">-compilar</span><span class="hljs-literal">-kf6archive</span>.ps1              <span class="hljs-comment"># KF6Archive</span>
+
+<span class="hljs-comment"># Fase 4: Nextcloud Desktop (Vanilla)</span>
+.\<span class="hljs-number">05</span><span class="hljs-literal">-baixar</span><span class="hljs-literal">-nextcloud</span>.ps1                 <span class="hljs-comment"># Clone do código-fonte</span>
+.\<span class="hljs-number">06</span><span class="hljs-literal">-compilar</span><span class="hljs-literal">-nextcloud</span>.ps1               <span class="hljs-comment"># Compilação inicial</span>
+.\<span class="hljs-number">07</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1                      <span class="hljs-comment"># Copiar DLLs necessárias</span>
+
+<span class="hljs-comment"># Testar build vanilla</span>
+<span class="hljs-built_in">Start-Process</span> <span class="hljs-string">"C:\nextcloud-desktop\build\bin\Release\nextcloud.exe"</span>
+
+<span class="hljs-comment"># Fase 5: Customização Solustec</span>
+.\<span class="hljs-number">08</span><span class="hljs-literal">-aplicar</span><span class="hljs-literal">-customizacao</span><span class="hljs-literal">-solustec</span>.ps1    <span class="hljs-comment"># Aplicar branding</span>
+
+<span class="hljs-comment"># Recompilar com customizações</span>
+cd C:\nextcloud<span class="hljs-literal">-desktop</span>\build
+cmake -<span class="hljs-literal">-build</span> . -<span class="hljs-literal">-config</span> Release
+
+<span class="hljs-comment"># Copiar DLLs novamente</span>
+cd C:\Users\Admin\Desktop\desktop\nextcloud<span class="hljs-literal">-custom</span>\scripts
+.\<span class="hljs-number">07</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1
+
+<span class="hljs-comment"># Testar build customizado</span>
+<span class="hljs-built_in">Start-Process</span> <span class="hljs-string">"C:\nextcloud-desktop\build\bin\Release\nextcloud.exe"</span>
+
+<span class="hljs-comment"># Fase 6: Criar Instalador</span>
+.\<span class="hljs-number">09</span><span class="hljs-literal">-criar</span><span class="hljs-literal">-instalador</span>.ps1
+
+<span class="hljs-comment"># Testar instalador</span>
+<span class="hljs-built_in">Start-Process</span> <span class="hljs-string">"C:\nextcloud-desktop\installer\NextcloudSolustec-3.14.3-Setup.exe"</span>
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%94%A7-dicas-e-boas-pr%C3%A1ticas">🔧 Dicas e Boas Práticas</h2>
+<h3 id="primeira-compila%C3%A7%C3%A3o">Primeira Compilação</h3>
+<ul>
+<li>Reserve 2-4 horas para o processo completo</li>
+<li>Tenha pelo menos 15GB de espaço livre</li>
+<li>Conexão estável de internet (para downloads)</li>
+<li>Execute os scripts em ordem sequencial</li>
+</ul>
+<h3 id="compila%C3%A7%C3%B5es-subsequentes">Compilações Subsequentes</h3>
+<ul>
+<li>Recompilações são mais rápidas (~10-30 minutos)</li>
+<li>Não precisa reinstalar dependências se já estiverem OK</li>
+<li>Pode pular direto para customização e rebuild</li>
+</ul>
+<h3 id="backup">Backup</h3>
+<p>Faça backup dos seguintes diretórios:</p>
+<ul>
+<li><code>C:\nextcloud-custom\</code> - Scripts e temas</li>
+<li><code>C:\qtkeychain-install\</code> - QtKeychain compilado</li>
+<li><code>C:\karchive-install\</code> - KF6Archive compilado</li>
+<li><code>C:\nextcloud-desktop\build\bin\Release\</code> - Build final</li>
+</ul>
+<h3 id="limpeza">Limpeza</h3>
+<p>Para liberar espaço após compilação bem-sucedida:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Remover arquivos intermediários (opcional)</span>
+<span class="hljs-built_in">Remove-Item</span> <span class="hljs-string">"C:\nextcloud-desktop\build\*"</span> <span class="hljs-literal">-Recurse</span> <span class="hljs-literal">-Exclude</span> <span class="hljs-string">"bin"</span>
+<span class="hljs-built_in">Remove-Item</span> <span class="hljs-string">"C:\qtkeychain\build\*"</span> <span class="hljs-literal">-Recurse</span> <span class="hljs-literal">-Exclude</span> <span class="hljs-string">"*.dll"</span>,<span class="hljs-string">"*.lib"</span>
+<span class="hljs-built_in">Remove-Item</span> <span class="hljs-string">"C:\karchive\build\*"</span> <span class="hljs-literal">-Recurse</span> <span class="hljs-literal">-Exclude</span> <span class="hljs-string">"*.dll"</span>,<span class="hljs-string">"*.lib"</span>
+</div></code></pre>
+<h3 id="atualiza%C3%A7%C3%A3o-de-vers%C3%A3o">Atualização de Versão</h3>
+<p>Para compilar uma nova versão do Nextcloud Desktop:</p>
+<ol>
+<li>Modifique <code>05-baixar-nextcloud.ps1</code> com a nova tag/versão</li>
+<li>Execute novamente os scripts a partir do passo 5</li>
+<li>Atualize o número da versão no instalador NSIS</li>
+</ol>
+<hr>
+<h2 id="%F0%9F%93%9A-recursos-adicionais">📚 Recursos Adicionais</h2>
+<h3 id="documenta%C3%A7%C3%A3o-oficial">Documentação Oficial</h3>
+<ul>
+<li>Nextcloud Desktop: https://github.com/nextcloud/desktop</li>
+<li>Qt Framework: https://doc.qt.io/qt-6/</li>
+<li>CMake: https://cmake.org/documentation/</li>
+<li>vcpkg: https://vcpkg.io/</li>
+</ul>
+<h3 id="comunidade">Comunidade</h3>
+<ul>
+<li>Fórum Nextcloud: https://help.nextcloud.com/</li>
+<li>Issues GitHub: https://github.com/nextcloud/desktop/issues</li>
+<li>Stack Overflow: tag <code>nextcloud</code></li>
+</ul>
+<h3 id="ferramentas-%C3%BAteis">Ferramentas Úteis</h3>
+<ul>
+<li>Dependency Walker: Verificar DLLs faltando</li>
+<li>Process Monitor: Debug de issues em runtime</li>
+<li>Visual Studio Profiler: Otimização de performance</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%8E%AF-checklist-r%C3%A1pido">🎯 Checklist Rápido</h2>
+<p>Antes de começar:</p>
+<ul>
+<li><input type="checkbox" id="checkbox0"><label for="checkbox0">Windows 10/11 64-bit</label></li>
+<li><input type="checkbox" id="checkbox1"><label for="checkbox1">Visual Studio 2022 instalado</label></li>
+<li><input type="checkbox" id="checkbox2"><label for="checkbox2">Git instalado</label></li>
+<li><input type="checkbox" id="checkbox3"><label for="checkbox3">CMake disponível</label></li>
+<li><input type="checkbox" id="checkbox4"><label for="checkbox4">Qt 6.10.1 instalado em </label><code>C:\Qt\6.10.1\msvc2022_64</code></li>
+<li><input type="checkbox" id="checkbox5"><label for="checkbox5">vcpkg instalado e integrado</label></li>
+<li><input type="checkbox" id="checkbox6"><label for="checkbox6">Inkscape instalado e no PATH</label></li>
+<li><input type="checkbox" id="checkbox7"><label for="checkbox7">Doxygen instalado (opcional)</label></li>
+<li><input type="checkbox" id="checkbox8"><label for="checkbox8">NSIS instalado</label></li>
+<li><input type="checkbox" id="checkbox9"><label for="checkbox9">15GB+ de espaço livre</label></li>
+</ul>
+<p>Durante o processo:</p>
+<ul>
+<li><input type="checkbox" id="checkbox10"><label for="checkbox10">Scripts clonados em </label><code>nextcloud-custom\scripts</code></li>
+<li><input type="checkbox" id="checkbox11"><label for="checkbox11">Ambiente verificado (script 01)</label></li>
+<li><input type="checkbox" id="checkbox12"><label for="checkbox12">Dependências vcpkg instaladas (script 02)</label></li>
+<li><input type="checkbox" id="checkbox13"><label for="checkbox13">QtKeychain compilado (script 03)</label></li>
+<li><input type="checkbox" id="checkbox14"><label for="checkbox14">KF6Archive compilado (script 04)</label></li>
+<li><input type="checkbox" id="checkbox15"><label for="checkbox15">Código Nextcloud baixado (script 05)</label></li>
+<li><input type="checkbox" id="checkbox16"><label for="checkbox16">Build vanilla compilado (script 06)</label></li>
+<li><input type="checkbox" id="checkbox17"><label for="checkbox17">DLLs copiadas (script 07)</label></li>
+<li><input type="checkbox" id="checkbox18"><label for="checkbox18">Build vanilla testado e funcionando</label></li>
+<li><input type="checkbox" id="checkbox19"><label for="checkbox19">Customização aplicada (script 08)</label></li>
+<li><input type="checkbox" id="checkbox20"><label for="checkbox20">Build customizado recompilado</label></li>
+<li><input type="checkbox" id="checkbox21"><label for="checkbox21">DLLs copiadas novamente</label></li>
+<li><input type="checkbox" id="checkbox22"><label for="checkbox22">Build customizado testado e funcionando</label></li>
+<li><input type="checkbox" id="checkbox23"><label for="checkbox23">Instalador criado (script 09)</label></li>
+<li><input type="checkbox" id="checkbox24"><label for="checkbox24">Instalador testado</label></li>
+</ul>
+<p>Finalização:</p>
+<ul>
+<li><input type="checkbox" id="checkbox25"><label for="checkbox25">Backup dos arquivos importantes</label></li>
+<li><input type="checkbox" id="checkbox26"><label for="checkbox26">Instalador funcionando em máquina limpa</label></li>
+<li><input type="checkbox" id="checkbox27"><label for="checkbox27">Documentação atualizada</label></li>
+<li><input type="checkbox" id="checkbox28"><label for="checkbox28">Pronto para distribuição!</label></li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%8B-conclus%C3%A3o-do-projeto">📋 Conclusão do Projeto</h2>
+<h3 id="resumo-executivo">Resumo Executivo</h3>
+<p>O projeto de customização do Nextcloud Desktop 3.14.3 para a Solustec foi concluído com sucesso, entregando uma solução completa e adaptada às necessidades específicas do cliente. Todo o processo de compilação, branding personalizado e empacotamento foi documentado e automatizado através de scripts PowerShell, garantindo reprodutibilidade e facilidade de manutenção futura.</p>
+<h3 id="entregas-realizadas">Entregas Realizadas</h3>
+<p>✅ <strong>Aplicação Desktop Customizada</strong></p>
+<ul>
+<li>Cliente Nextcloud Desktop 3.14.3 compilado para Windows 64 bits</li>
+<li>Branding completo com identidade visual Solustec</li>
+<li>Nome da aplicação: &quot;Nextcloud - Solustec&quot;</li>
+<li>Interface personalizada com logo e temas customizados</li>
+<li>Compilação otimizada usando bibliotecas Qt nativas</li>
+</ul>
+<p>✅ <strong>Instalador Profissional</strong></p>
+<ul>
+<li>Pacote de instalação NSIS (<code>NextcloudSolustec-3.14.3-Setup.exe</code>)</li>
+<li>Tamanho otimizado (~18 MB)</li>
+<li>Instalação desatendida e silenciosa suportada</li>
+<li>Criação automática de atalhos (Menu Iniciar e Área de Trabalho)</li>
+<li>Desinstalação completa e limpa</li>
+</ul>
+<p>✅ <strong>Documentação Completa</strong></p>
+<ul>
+<li>Manual detalhado de compilação e customização</li>
+<li>Scripts PowerShell automatizados para todas as etapas</li>
+<li>Guia de troubleshooting e resolução de problemas</li>
+<li>Instruções de distribuição e atualização</li>
+<li>Manual de atualizações para o cliente</li>
+</ul>
+<p>✅ <strong>Automação e Scripts</strong></p>
+<ul>
+<li>7 scripts PowerShell para automatizar todo o processo:
+<ul>
+<li>Verificação de ambiente</li>
+<li>Instalação de dependências</li>
+<li>Configuração Qt nativa (otimização)</li>
+<li>Download do código-fonte</li>
+<li>Compilação</li>
+<li>Aplicação de customização</li>
+<li>Cópia de DLLs e preparação de distribuição</li>
+</ul>
+</li>
+</ul>
+<h3 id="benef%C3%ADcios-implementados">Benefícios Implementados</h3>
+<p>🔹 <strong>Identidade Visual</strong>: O cliente agora possui um software com sua marca, aumentando reconhecimento e confiança dos usuários finais</p>
+<p>🔹 <strong>Controle de Atualizações</strong>: Sistema de update customizado apontando para servidores Solustec, permitindo controle total sobre versões distribuídas</p>
+<p>🔹 <strong>Facilidade de Distribuição</strong>: Instalador profissional pronto para distribuição em larga escala</p>
+<p>🔹 <strong>Manutenibilidade</strong>: Processo documentado e automatizado permite atualizações e modificações futuras com facilidade</p>
+<p>🔹 <strong>Compatibilidade</strong>: Totalmente compatível com servidores Nextcloud existentes, sem necessidade de mudanças na infraestrutura</p>
+<h3 id="testes-realizados">Testes Realizados</h3>
+<ul>
+<li>✔️ Compilação completa sem erros</li>
+<li>✔️ Todas as DLLs necessárias incluídas</li>
+<li>✔️ Funcionalidades core testadas (sincronização, compartilhamento, notificações)</li>
+<li>✔️ Instalação e desinstalação validadas</li>
+<li>✔️ Branding e personalização verificados</li>
+<li>✔️ Compatibilidade com Windows 10/11 confirmada</li>
+</ul>
+<h3 id="pr%C3%B3ximos-passos-recomendados">Próximos Passos Recomendados</h3>
+<ol>
+<li><strong>Hospedagem do Instalador</strong>: Publicar o instalador em <code>https://solustec.info/instalador/</code> para distribuição</li>
+<li><strong>Servidor de Updates</strong>: Configurar servidor de atualizações automáticas (opcional)</li>
+<li><strong>Distribuição Interna</strong>: Implementar estratégia de rollout para usuários finais</li>
+<li><strong>Monitoramento</strong>: Coletar feedback inicial dos usuários para melhorias futuras</li>
+<li><strong>Backup</strong>: Manter cópia de segurança de todos os scripts e arquivos customizados</li>
+</ol>
+<h3 id="suporte-e-manuten%C3%A7%C3%A3o">Suporte e Manutenção</h3>
+<p>Este projeto inclui:</p>
+<ul>
+<li>Documentação completa para manutenção interna</li>
+<li>Scripts reutilizáveis para futuras compilações</li>
+<li>Base sólida para customizações adicionais</li>
+<li>Processo estabelecido para atualizações de versão</li>
+</ul>
+<p>Para suporte técnico ou dúvidas sobre o projeto, entre em contato através de <strong>suporte@solustec.info</strong>.</p>
+<hr>
+<h3 id="especifica%C3%A7%C3%B5es-t%C3%A9cnicas-finais">Especificações Técnicas Finais</h3>
+<ul>
+<li><strong>Versão Base</strong>: Nextcloud Desktop 3.14.3</li>
+<li><strong>Plataforma</strong>: Windows 10/11 (64 bits)</li>
+<li><strong>Framework</strong>: Qt 6.10.1</li>
+<li><strong>Compilador</strong>: Visual Studio 2022/2026</li>
+<li><strong>Tamanho do Instalador</strong>: ~18 MB</li>
+<li><strong>Dependências</strong>: Todas incluídas no instalador</li>
+</ul>
+<hr>
+<p><strong>Projeto concluído em:</strong> Dezembro/2025<br>
+<strong>Desenvolvido para:</strong> Solustec<br>
+<strong>Contato:</strong> suporte@solustec.info</p>
+
+</body>
+</html>

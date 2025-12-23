@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%F0%9F%9F%A6-nextcloud-desktop-solustec---build-customizado-para-windows">🟦 Nextcloud Desktop Solustec - Build Customizado para Windows</h1>
+<p><a href="https://github.com/nextcloud/desktop"><img src="https://img.shields.io/badge/Nextcloud-3.14.3-0082C9?logo=nextcloud" alt="Nextcloud"></a>
+<a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows" alt="Windows"></a>
+<a href="https://www.qt.io/"><img src="https://img.shields.io/badge/Qt-6.10.1-41CD52?logo=qt" alt="Qt"></a></p>
+<p>Este repositório contém scripts automatizados e documentação completa para compilar, customizar e distribuir o <strong>Nextcloud Desktop Client</strong> para Windows com branding <strong>Solustec</strong>.</p>
+<hr>
+<h2 id="%F0%9F%93%A6-o-que-voc%C3%AA-vai-obter">📦 O que você vai obter</h2>
+<ul>
+<li>✅ <strong>Nextcloud Desktop 3.14.3</strong> compilado para Windows 64-bit</li>
+<li>✅ <strong>Branding Solustec</strong>: Nome, vendor e URL de atualização customizados</li>
+<li>✅ <strong>Instalador NSIS profissional</strong> (~18 MB) pronto para distribuição</li>
+<li>✅ <strong>Scripts PowerShell automatizados</strong> para todo o processo</li>
+<li>✅ <strong>Documentação completa</strong> com checklist passo a passo</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%9A%80-in%C3%ADcio-r%C3%A1pido">🚀 Início Rápido</h2>
+<h3 id="se-o-ambiente-j%C3%A1-estiver-preparado-15-minutos">Se o ambiente já estiver preparado (15 minutos):</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># 1. Verificar ambiente</span>
+cd scripts
+.\<span class="hljs-number">01</span><span class="hljs-literal">-verificar</span><span class="hljs-literal">-ambiente</span>.ps1
+
+<span class="hljs-comment"># 2. Instalar dependências</span>
+.\<span class="hljs-number">02</span><span class="hljs-literal">-instalar</span><span class="hljs-literal">-dependencias</span><span class="hljs-literal">-vcpkg</span>.ps1
+
+<span class="hljs-comment"># 3. Baixar código-fonte</span>
+.\<span class="hljs-number">03</span><span class="hljs-literal">-baixar</span><span class="hljs-literal">-nextcloud</span>.ps1
+
+<span class="hljs-comment"># 4. Compilar (build inicial - demora ~1-2h)</span>
+.\<span class="hljs-number">04</span><span class="hljs-literal">-compilar</span><span class="hljs-literal">-nextcloud</span>.ps1
+
+<span class="hljs-comment"># 5. Copiar DLLs</span>
+.\<span class="hljs-number">06</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1
+
+<span class="hljs-comment"># 6. Aplicar customização Solustec</span>
+.\<span class="hljs-number">05</span><span class="hljs-literal">-aplicar</span><span class="hljs-literal">-customizacao</span><span class="hljs-literal">-solustec</span>.ps1
+
+<span class="hljs-comment"># 7. Recompilar com customizações</span>
+cd C:\nextcloud<span class="hljs-literal">-desktop</span>\build
+cmake -<span class="hljs-literal">-build</span> . -<span class="hljs-literal">-config</span> Release
+
+<span class="hljs-comment"># 8. Copiar DLLs novamente</span>
+cd ..\scripts
+.\<span class="hljs-number">06</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1
+
+<span class="hljs-comment"># 9. Criar instalador - ver docs/GUIA-INSTALACAO-FASE4.md</span>
+<span class="hljs-comment"># Resultado: NextcloudSolustec-3.14.3-Setup.exe</span>
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%93%8B-estrutura-do-reposit%C3%B3rio">📋 Estrutura do Repositório</h2>
+<pre class="hljs"><code><div>nextcloud-custom/
+├── README.md                                    # Este arquivo
+├── NextcloudSolustec-3.14.3-Setup.exe          # ✅ Instalador pronto (18 MB)
+├── scripts/
+│   ├── 01-verificar-ambiente.ps1               # Verificar pré-requisitos
+│   ├── 02-instalar-dependencias-vcpkg.ps1      # Instalar via vcpkg
+│   ├── 03-baixar-nextcloud.ps1                 # Download do código-fonte
+│   ├── 04-compilar-nextcloud.ps1               # Compilação inicial
+│   ├── 05-aplicar-customizacao-solustec.ps1    # Branding Solustec
+│   ├── 06-copiar-dlls.ps1                      # Copiar DLLs automaticamente
+│   ├── 07-criar-pacote-zip.ps1                 # Alternativa: criar ZIP
+│   └── adicionar-vcpkg-path.ps1                # Configurar PATH vcpkg
+├── docs/
+│   ├── MANUAL-INSTALACAO-SOLUSTEC.md           # 📘 Manual completo
+│   ├── CHECKLIST-COMPLETA.md                   # ✅ Checklist passo a passo
+│   ├── GUIA-INSTALACAO-FASE1.md                # Preparação do ambiente
+│   ├── GUIA-INSTALACAO-FASE4.md                # Empacotamento
+│   └── QT6-SVG-INSTALACAO.md                   # Instalação Qt6 SVG
+└── theme/
+    └── (arquivos de tema - ícones, cores, etc.)
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%93%9A-documenta%C3%A7%C3%A3o-completa">📚 Documentação Completa</h2>
+<h3 id="%F0%9F%93%96-para-iniciantes">📖 Para iniciantes</h3>
+<ol>
+<li><strong><a href="docs/GUIA-INSTALACAO-FASE1.md">GUIA-INSTALACAO-FASE1.md</a></strong> - Preparação do ambiente (Visual Studio, CMake, Qt, vcpkg)</li>
+<li><strong><a href="docs/MANUAL-INSTALACAO-SOLUSTEC.md">MANUAL-INSTALACAO-SOLUSTEC.md</a></strong> - Manual completo do início ao fim</li>
+<li><strong><a href="docs/CHECKLIST-COMPLETA.md">CHECKLIST-COMPLETA.md</a></strong> - Checklist com todos os passos validados</li>
+</ol>
+<h3 id="%F0%9F%93%A6-para-distribui%C3%A7%C3%A3o">📦 Para distribuição</h3>
+<ol start="4">
+<li><strong><a href="docs/GUIA-INSTALACAO-FASE4.md">GUIA-INSTALACAO-FASE4.md</a></strong> - Criar instalador NSIS, MSI ou ZIP</li>
+</ol>
+<hr>
+<h2 id="%F0%9F%9B%A0%EF%B8%8F-pr%C3%A9-requisitos">🛠️ Pré-requisitos</h2>
+<h3 id="software-obrigat%C3%B3rio">Software Obrigatório</h3>
+<table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Versão Mínima</th>
+<th>Link</th>
+<th>Espaço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>10/11 64-bit</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><strong>Visual Studio</strong></td>
+<td>2022 (2026)</td>
+<td><a href="https://visualstudio.microsoft.com/">Download</a></td>
+<td>~7 GB</td>
+</tr>
+<tr>
+<td><strong>CMake</strong></td>
+<td>3.16+</td>
+<td><a href="https://cmake.org/download/">Download</a></td>
+<td>~100 MB</td>
+</tr>
+<tr>
+<td><strong>Qt Framework</strong></td>
+<td>6.10.1</td>
+<td><a href="https://www.qt.io/download-qt-installer">Download</a></td>
+<td>~10 GB</td>
+</tr>
+<tr>
+<td><strong>vcpkg</strong></td>
+<td>Latest</td>
+<td><a href="https://github.com/Microsoft/vcpkg">GitHub</a></td>
+<td>~500 MB</td>
+</tr>
+<tr>
+<td><strong>Git</strong></td>
+<td>2.x</td>
+<td><a href="https://git-scm.com/">Download</a></td>
+<td>~300 MB</td>
+</tr>
+<tr>
+<td><strong>NSIS</strong></td>
+<td>3.x</td>
+<td><a href="https://nsis.sourceforge.io/">Download</a></td>
+<td>~10 MB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="espa%C3%A7o-em-disco">Espaço em Disco</h3>
+<ul>
+<li><strong>Total necessário:</strong> ~15-20 GB</li>
+<li>Build: ~5 GB</li>
+<li>Qt: ~10 GB</li>
+<li>Visual Studio: ~7 GB</li>
+</ul>
+<h3 id="depend%C3%AAncias-manuais">Dependências Manuais</h3>
+<ul>
+<li><strong>QtKeychain</strong> - Compilado manualmente em <code>C:\qtkeychain-install</code></li>
+<li><strong>KF6Archive</strong> - Compilado manualmente em <code>C:\karchive-install</code></li>
+</ul>
+<hr>
+<h2 id="%E2%9C%A8-customiza%C3%A7%C3%B5es-aplicadas">✨ Customizações Aplicadas</h2>
+<h3 id="branding-solustec">Branding Solustec</h3>
+<pre class="hljs"><code><div>APPLICATION_NAME:        &quot;Nextcloud - Solustec&quot;
+APPLICATION_VENDOR:      &quot;Solustec&quot;
+APPLICATION_UPDATE_URL:  &quot;https://solustec.info/instalador&quot;
+BUILD_UPDATER:           OFF (auto-update desativado)
+</div></code></pre>
+<h3 id="recursos-do-instalador">Recursos do Instalador</h3>
+<ul>
+<li>✅ Interface em Português (BR)</li>
+<li>✅ Instalação em <code>C:\Program Files\Nextcloud Solustec</code></li>
+<li>✅ Atalhos no Menu Iniciar e Área de Trabalho</li>
+<li>✅ Desinstalador integrado</li>
+<li>✅ Compressão LZMA (~70% de redução: 64MB → 18MB)</li>
+<li>✅ Todas as 26 DLLs incluídas (17 Qt + 6 vcpkg + 2 manuais + plugins)</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%8E%AF-testes-realizados">🎯 Testes Realizados</h2>
+<ul>
+<li>✅ Compilação bem-sucedida (Visual Studio 18 2026)</li>
+<li>✅ Todas as 26 DLLs presentes e funcionando</li>
+<li>✅ Plugins do Qt funcionando (platforms, styles, imageformats)</li>
+<li>✅ Execução sem erros de DLL faltando</li>
+<li>✅ Customizações aplicadas e verificadas</li>
+<li>✅ Instalador NSIS criado e testado</li>
+<li>✅ Aplicação instalada e funcional</li>
+<li>✅ Título correto: &quot;Nextcloud - Solustec&quot;</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%90%9B-troubleshooting">🐛 Troubleshooting</h2>
+<h3 id="dll-faltando-ao-executar">DLL faltando ao executar</h3>
+<pre class="hljs"><code><div>cd scripts
+.\<span class="hljs-number">06</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1
+</div></code></pre>
+<h3 id="customiza%C3%A7%C3%B5es-n%C3%A3o-aplicadas">Customizações não aplicadas</h3>
+<pre class="hljs"><code><div>.\<span class="hljs-number">05</span><span class="hljs-literal">-aplicar</span><span class="hljs-literal">-customizacao</span><span class="hljs-literal">-solustec</span>.ps1
+cd C:\nextcloud<span class="hljs-literal">-desktop</span>\build
+cmake -<span class="hljs-literal">-build</span> . -<span class="hljs-literal">-config</span> Release
+cd ..\scripts
+.\<span class="hljs-number">06</span><span class="hljs-literal">-copiar</span><span class="hljs-literal">-dlls</span>.ps1
+</div></code></pre>
+<h3 id="nsis-n%C3%A3o-encontrado">NSIS não encontrado</h3>
+<pre class="hljs"><code><div>winget install NSIS.NSIS
+</div></code></pre>
+<h3 id="qtkeychain-ou-kf6archive-n%C3%A3o-encontrados">QtKeychain ou KF6Archive não encontrados</h3>
+<p>Consulte <a href="docs/MANUAL-INSTALACAO-SOLUSTEC.md">MANUAL-INSTALACAO-SOLUSTEC.md</a> seção 5 para instruções de compilação manual.</p>
+<hr>
+<h2 id="%F0%9F%93%9E-contato-e-suporte">📞 Contato e Suporte</h2>
+<p><strong>Solustec</strong></p>
+<ul>
+<li>📧 Email: suporte@solustec.info</li>
+<li>🌐 Website: https://solustec.info</li>
+<li>🔄 Update Server: https://solustec.info/instalador</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%9D-licen%C3%A7a">📝 Licença</h2>
+<p>Este projeto customiza o Nextcloud Desktop Client, que é licenciado sob GPLv2+.</p>
+<p><strong>Nextcloud Desktop:</strong></p>
+<ul>
+<li>Repositório: https://github.com/nextcloud/desktop</li>
+<li>Licença: GPLv2+</li>
+</ul>
+<p><strong>Customização Solustec:</strong></p>
+<ul>
+<li>(c) 2025 Solustec - Todos os direitos reservados</li>
+<li>Uso interno</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%99%8F-cr%C3%A9ditos">🙏 Créditos</h2>
+<ul>
+<li><strong>Nextcloud GmbH</strong> - Desenvolvimento do cliente desktop original</li>
+<li><strong>Qt Project</strong> - Framework Qt</li>
+<li><strong>Microsoft</strong> - vcpkg e Visual Studio</li>
+<li><strong>NSIS</strong> - Nullsoft Scriptable Install System</li>
+<li><strong>KDE Project</strong> - KF6Archive (KArchive)</li>
+<li><strong>Frank Osterfeld</strong> - QtKeychain</li>
+<li><strong>Solustec</strong> - Customização e branding</li>
+</ul>
+<hr>
+<p><strong>Última atualização:</strong> 21/12/2025<br>
+<strong>Versão Nextcloud:</strong> 3.14.3<br>
+<strong>Status:</strong> ✅ Completo e testado<br>
+<strong>Instalador:</strong> NextcloudSolustec-3.14.3-Setup.exe (18.33 MB)</p>
+
+</body>
+</html>
